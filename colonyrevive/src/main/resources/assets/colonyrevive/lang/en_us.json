@@ -1,0 +1,7 @@
+{
+  "message.colonyrevive.success": "%s is alive again!",
+  "message.colonyrevive.no_permission": "You don't have permission in this colony.",
+  "message.colonyrevive.no_colony": "This grave does not belong to the colony at this location.",
+  "message.colonyrevive.no_data": "There is no citizen to revive in this grave.",
+  "message.colonyrevive.failed": "Resurrection failed. Check the game log."
+}

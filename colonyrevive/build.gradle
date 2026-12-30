@@ -1,0 +1,55 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.150'
+}
+
+version = mod_version
+group = 'com.example.colonyrevive'
+
+base {
+    archivesName = 'colonyrevive'
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+repositories {
+    maven {
+        name = 'LDTTeam'
+        url = 'https://ldtteam.jfrog.io/ldtteam/modding/'
+        content { includeGroup 'com.ldtteam' }
+    }
+}
+
+neoForge {
+    version = project.neo_version
+
+    runs {
+        client { client() }
+        server {
+            server()
+            programArgument '--nogui'
+        }
+    }
+
+    mods {
+        colonyrevive { sourceSet sourceSets.main }
+    }
+}
+
+dependencies {
+    implementation("com.ldtteam:minecolonies:${minecolonies_version}") { transitive = false }
+    implementation("com.ldtteam:structurize:${structurize_version}") { transitive = false }
+    implementation("com.ldtteam:blockui:${blockui_version}") { transitive = false }
+    implementation("com.ldtteam:domum-ornamentum:${domum_version}") { transitive = false }
+    implementation("com.ldtteam:multipiston:${multipiston_version}") { transitive = false }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+tasks.named('processResources', ProcessResources) {
+    def props = [mod_version: project.mod_version]
+    inputs.properties props
+    filesMatching('META-INF/neoforge.mods.toml') { expand props }
+}

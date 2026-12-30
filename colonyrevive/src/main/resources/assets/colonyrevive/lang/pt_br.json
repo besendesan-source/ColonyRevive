@@ -1,0 +1,7 @@
+{
+  "message.colonyrevive.success": "%s voltou à vida!",
+  "message.colonyrevive.no_permission": "Você não tem permissão nesta colônia.",
+  "message.colonyrevive.no_colony": "Este túmulo não pertence à colônia deste local.",
+  "message.colonyrevive.no_data": "Não há um colono para reviver neste túmulo.",
+  "message.colonyrevive.failed": "A ressurreição falhou. Veja o log do jogo."
+}
